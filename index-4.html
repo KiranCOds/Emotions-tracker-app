@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aura Mind — Emotional Wellness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ===================== CSS VARIABLES ===================== */
+:root {
+  --bg: #f7f4f0;
+  --bg2: #ede8e2;
+  --surface: rgba(255,255,255,0.8);
+  --surface2: rgba(255,255,255,0.55);
+  --border: rgba(180,160,140,0.2);
+  --text: #2d2520;
+  --text2: #7a6e68;
+  --text3: #b8aca6;
+  --accent: #c4a882;
+  --accent2: #9b8edf;
+  --accent3: #7ecfc4;
+  --accent4: #e89fad;
+  --accent5: #f4c78a;
+  --danger: #e07070;
+  --success: #7ecfc4;
+  --shadow: 0 8px 32px rgba(80,60,40,0.08);
+  --shadow2: 0 2px 12px rgba(80,60,40,0.06);
+  --radius: 20px;
+  --radius2: 12px;
+  --nav-h: 64px;
+}
+[data-theme="dark"] {
+  --bg: #16141a;
+  --bg2: #1f1c26;
+  --surface: rgba(35,30,45,0.85);
+  --surface2: rgba(45,38,58,0.6);
+  --border: rgba(120,100,160,0.18);
+  --text: #ede8f5;
+  --text2: #a098b8;
+  --text3: #5e587a;
+  --accent: #c9aef5;
+  --shadow: 0 8px 32px rgba(0,0,0,0.35);
+  --shadow2: 0 2px 12px rgba(0,0,0,0.2);
+}
+
+/* ===================== RESET ===================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  transition:background .4s,color .4s;
+  overflow-x:hidden;
+}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+input,textarea,select{font-family:inherit;outline:none;border:none}
+img{max-width:100%}
+a{text-decoration:none;color:inherit}
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:10px}
+
+/* ===================== LAYOUT ===================== */
+.app-wrapper{display:flex;flex-direction:column;min-height:100vh}
+.main-content{flex:1;padding-top:var(--nav-h);padding-bottom:80px}
+
+/* ===================== TOPBAR ===================== */
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;
+  background:var(--surface);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  z-index:100;
+  box-shadow:var(--shadow2);
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent2),var(--accent4));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:#fff;
+  box-shadow:0 4px 12px rgba(155,142,223,0.4);
+}
+.logo-text{font-family:'DM Serif Display',serif;font-size:20px;letter-spacing:-.3px}
+.logo-text span{color:var(--accent2)}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.lang-select{
+  padding:6px 10px;border-radius:var(--radius2);
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text);font-size:13px;cursor:pointer;
+  backdrop-filter:blur(10px);
+}
+.theme-btn{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text2);font-size:16px;
+  transition:all .3s;backdrop-filter:blur(10px);
+}
+.theme-btn:hover{background:var(--accent2);color:#fff;border-color:transparent}
+
+/* ===================== BOTTOM NAV ===================== */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  display:flex;justify-content:space-around;align-items:center;
+  height:64px;
+  background:var(--surface);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  z-index:100;
+  box-shadow:0 -4px 20px rgba(0,0,0,0.05);
+}
+.nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 16px;border-radius:var(--radius2);
+  color:var(--text3);font-size:11px;font-weight:500;
+  transition:all .3s;cursor:pointer;
+  letter-spacing:.3px;text-transform:uppercase;
+}
+.nav-item i{font-size:18px;transition:transform .3s}
+.nav-item.active{color:var(--accent2)}
+.nav-item.active i{transform:translateY(-2px)}
+.nav-add{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent2),var(--accent4));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:22px;
+  box-shadow:0 6px 20px rgba(155,142,223,0.45);
+  transition:transform .3s,box-shadow .3s;
+}
+.nav-add:hover{transform:scale(1.1) rotate(45deg);box-shadow:0 8px 28px rgba(155,142,223,0.55)}
+
+/* ===================== PAGES ===================== */
+.page{display:none;animation:fadeIn .4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===================== HERO / DASHBOARD ===================== */
+.hero-header{
+  background:linear-gradient(135deg,#e8deff 0%,#fde8f0 50%,#dff3f0 100%);
+  padding:28px 20px 36px;
+  position:relative;overflow:hidden;
+}
+[data-theme="dark"] .hero-header{
+  background:linear-gradient(135deg,#1e1830 0%,#251826 50%,#181e2c 100%);
+}
+.hero-header::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(155,142,223,0.25),transparent 70%);
+}
+.hero-header::after{
+  content:'';position:absolute;bottom:-30px;left:-30px;
+  width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,159,173,0.2),transparent 70%);
+}
+.greeting{font-size:14px;color:var(--text2);font-weight:400;margin-bottom:4px}
+.hero-title{font-family:'DM Serif Display',serif;font-size:26px;line-height:1.2;margin-bottom:16px}
+.hero-title span{color:var(--accent2)}
+.score-row{display:flex;gap:12px;flex-wrap:wrap}
+.score-card{
+  flex:1;min-width:120px;
+  background:var(--surface);
+  backdrop-filter:blur(20px);
+  border-radius:var(--radius);
+  padding:16px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow2);
+}
+.score-label{font-size:11px;color:var(--text2);font-weight:500;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.score-value{font-size:28px;font-weight:600;line-height:1}
+.score-sub{font-size:12px;color:var(--text2);margin-top:4px}
+.score-bar{height:4px;background:var(--bg2);border-radius:10px;margin-top:8px;overflow:hidden}
+.score-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--accent2),var(--accent4));transition:width .6s ease}
+
+/* ===================== SECTION ===================== */
+.section{padding:20px}
+.section-title{
+  font-family:'DM Serif Display',serif;
+  font-size:20px;margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;
+}
+.section-title i{font-size:16px;color:var(--accent2)}
+
+/* ===================== INSIGHT CARDS ===================== */
+.insights-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.insight-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px 18px;
+  display:flex;align-items:flex-start;gap:14px;
+  box-shadow:var(--shadow2);
+  animation:slideIn .5s ease both;
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+.insight-icon{
+  width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.insight-text h4{font-size:14px;font-weight:600;margin-bottom:3px}
+.insight-text p{font-size:13px;color:var(--text2);line-height:1.5}
+.insight-card:nth-child(1) .insight-icon{background:rgba(155,142,223,.15);color:var(--accent2)}
+.insight-card:nth-child(2) .insight-icon{background:rgba(126,207,196,.15);color:var(--accent3)}
+.insight-card:nth-child(3) .insight-icon{background:rgba(232,159,173,.15);color:var(--accent4)}
+.insight-card:nth-child(4) .insight-icon{background:rgba(244,199,138,.15);color:var(--accent5)}
+
+/* ===================== RECENT ENTRIES ===================== */
+.entry-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow2);
+  transition:transform .2s,box-shadow .2s;
+  position:relative;
+}
+.entry-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.entry-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.entry-mood{display:flex;align-items:center;gap:10px}
+.entry-emoji{font-size:28px;line-height:1}
+.entry-info h4{font-size:15px;font-weight:600;margin-bottom:2px}
+.entry-info .entry-date{font-size:12px;color:var(--text3)}
+.entry-actions{display:flex;gap:8px}
+.action-btn{
+  width:30px;height:30px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;transition:all .2s;
+}
+.edit-btn{background:rgba(155,142,223,.12);color:var(--accent2)}
+.edit-btn:hover{background:var(--accent2);color:#fff}
+.del-btn{background:rgba(224,112,112,.12);color:var(--danger)}
+.del-btn:hover{background:var(--danger);color:#fff}
+.entry-note{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:10px}
+.entry-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  padding:4px 10px;border-radius:20px;
+  font-size:11px;font-weight:500;
+  background:var(--bg2);color:var(--text2);
+  border:1px solid var(--border);
+}
+.stress-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:20px;
+  font-size:11px;font-weight:600;
+}
+.stress-low{background:rgba(126,207,196,.15);color:var(--accent3)}
+.stress-med{background:rgba(244,199,138,.15);color:#d4a04a}
+.stress-high{background:rgba(224,112,112,.15);color:var(--danger)}
+
+/* ===================== CHECK-IN FORM ===================== */
+.checkin-hero{
+  background:linear-gradient(135deg,#e8deff,#fde8f0);
+  padding:28px 20px;
+  text-align:center;
+}
+[data-theme="dark"] .checkin-hero{background:linear-gradient(135deg,#1e1830,#251826)}
+.checkin-hero h2{font-family:'DM Serif Display',serif;font-size:24px;margin-bottom:6px}
+.checkin-hero p{font-size:14px;color:var(--text2)}
+
+.form-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+  margin:0 20px 16px;
+  box-shadow:var(--shadow2);
+  backdrop-filter:blur(20px);
+}
+.form-label{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px;display:block;text-transform:uppercase;letter-spacing:.5px}
+
+/* Emoji grid */
+.emoji-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.emoji-btn{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:14px 8px;border-radius:var(--radius2);
+  background:var(--bg2);border:2px solid transparent;
+  font-size:24px;transition:all .2s;
+}
+.emoji-btn span{font-size:11px;font-weight:500;color:var(--text2)}
+.emoji-btn:hover{background:rgba(155,142,223,.12);border-color:var(--accent2)}
+.emoji-btn.selected{
+  background:rgba(155,142,223,.15);
+  border-color:var(--accent2);
+  transform:scale(1.05);
+  box-shadow:0 4px 16px rgba(155,142,223,.2);
+}
+
+/* Range slider */
+.range-wrap{padding:4px 0}
+input[type=range]{
+  -webkit-appearance:none;width:100%;height:6px;
+  border-radius:10px;background:var(--bg2);outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;
+  border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent4));
+  cursor:pointer;box-shadow:0 2px 8px rgba(155,142,223,.4);
+}
+.range-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:6px}
+
+/* Tags */
+.tags-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.tag-opt{
+  padding:7px 14px;border-radius:20px;
+  font-size:12px;font-weight:500;
+  background:var(--bg2);color:var(--text2);
+  border:1.5px solid transparent;cursor:pointer;
+  transition:all .2s;
+}
+.tag-opt:hover{border-color:var(--accent2);color:var(--accent2)}
+.tag-opt.selected{background:rgba(155,142,223,.15);border-color:var(--accent2);color:var(--accent2)}
+
+/* Textarea */
+.form-textarea{
+  width:100%;min-height:100px;resize:vertical;
+  background:var(--bg2);border-radius:var(--radius2);
+  padding:14px;font-size:14px;color:var(--text);
+  border:1.5px solid transparent;transition:border .2s;
+  line-height:1.6;
+}
+.form-textarea:focus{border-color:var(--accent2)}
+.form-textarea::placeholder{color:var(--text3)}
+
+/* Input */
+.form-input{
+  width:100%;padding:12px 14px;
+  background:var(--bg2);border-radius:var(--radius2);
+  font-size:14px;color:var(--text);
+  border:1.5px solid transparent;transition:border .2s;
+}
+.form-input:focus{border-color:var(--accent2)}
+.form-input::placeholder{color:var(--text3)}
+
+/* Submit btn */
+.submit-btn{
+  width:100%;padding:16px;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--accent2),var(--accent4));
+  color:#fff;font-size:15px;font-weight:600;
+  letter-spacing:.3px;
+  box-shadow:0 6px 24px rgba(155,142,223,.35);
+  transition:all .3s;margin-top:8px;
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(155,142,223,.45)}
+.submit-btn:active{transform:translateY(0)}
+.btn-secondary{
+  width:100%;padding:14px;border-radius:var(--radius);
+  background:var(--bg2);color:var(--text2);
+  font-size:14px;font-weight:500;
+  border:1.5px solid var(--border);
+  transition:all .2s;margin-top:8px;
+}
+.btn-secondary:hover{border-color:var(--accent2);color:var(--accent2)}
+
+/* ===================== ANALYTICS ===================== */
+.chart-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;margin-bottom:16px;
+  box-shadow:var(--shadow2);backdrop-filter:blur(20px);
+}
+.chart-title{font-size:15px;font-weight:600;margin-bottom:16px;color:var(--text)}
+.chart-wrap{position:relative;height:220px}
+
+/* Mood distribution */
+.dist-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.dist-item{
+  display:flex;align-items:center;gap:10px;
+  background:var(--bg2);border-radius:var(--radius2);padding:10px 12px;
+}
+.dist-emoji{font-size:22px}
+.dist-info{flex:1}
+.dist-label{font-size:12px;font-weight:500;margin-bottom:3px}
+.dist-bar-wrap{height:4px;background:var(--border);border-radius:10px;overflow:hidden}
+.dist-bar{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--accent2),var(--accent4))}
+.dist-count{font-size:11px;color:var(--text3);margin-left:auto}
+
+/* Stats row */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat-box{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px;text-align:center;
+  box-shadow:var(--shadow2);
+}
+.stat-num{font-size:24px;font-weight:700;line-height:1}
+.stat-lbl{font-size:11px;color:var(--text2);margin-top:4px;text-transform:uppercase;letter-spacing:.4px}
+
+/* Heatmap */
+.heatmap-grid{display:flex;flex-wrap:wrap;gap:4px}
+.heat-cell{
+  width:28px;height:28px;border-radius:6px;
+  background:var(--bg2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;cursor:default;
+  transition:transform .2s;
+  position:relative;
+}
+.heat-cell:hover{transform:scale(1.15)}
+.heat-cell.has-data{cursor:pointer}
+.heat-cell[title]:hover::after{
+  content:attr(title);
+  position:absolute;bottom:calc(100% + 6px);left:50%;
+  transform:translateX(-50%);
+  background:var(--text);color:var(--bg);
+  padding:4px 8px;border-radius:6px;font-size:11px;
+  white-space:nowrap;z-index:10;pointer-events:none;
+}
+
+/* ===================== HISTORY / SEARCH ===================== */
+.search-bar-wrap{padding:16px 20px 0}
+.search-bar{
+  display:flex;align-items:center;gap:10px;
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:10px 16px;
+  box-shadow:var(--shadow2);backdrop-filter:blur(20px);
+}
+.search-bar i{color:var(--text3);font-size:16px}
+.search-bar input{flex:1;background:none;color:var(--text);font-size:14px}
+.search-bar input::placeholder{color:var(--text3)}
+
+.filter-row{
+  display:flex;gap:8px;padding:12px 20px;overflow-x:auto;
+  scrollbar-width:none;
+}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-chip{
+  padding:7px 14px;border-radius:20px;
+  font-size:12px;font-weight:500;white-space:nowrap;
+  background:var(--surface);border:1.5px solid var(--border);
+  color:var(--text2);cursor:pointer;transition:all .2s;
+  flex-shrink:0;
+}
+.filter-chip.active{background:var(--accent2);border-color:var(--accent2);color:#fff}
+
+/* ===================== MODAL ===================== */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(6px);
+  z-index:200;
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-sheet{
+  background:var(--bg);
+  border-radius:28px 28px 0 0;
+  width:100%;max-width:520px;
+  max-height:85vh;overflow-y:auto;
+  padding:8px 0 30px;
+  transform:translateY(100%);transition:transform .35s ease;
+}
+.modal-overlay.open .modal-sheet{transform:translateY(0)}
+.modal-handle{
+  width:40px;height:4px;border-radius:10px;
+  background:var(--border);margin:10px auto 18px;
+}
+.modal-title{
+  font-family:'DM Serif Display',serif;font-size:20px;
+  padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:16px;
+}
+
+/* ===================== TOAST ===================== */
+.toast{
+  position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);
+  background:var(--text);color:var(--bg);
+  padding:12px 22px;border-radius:30px;
+  font-size:14px;font-weight:500;z-index:300;
+  opacity:0;transition:all .3s;white-space:nowrap;
+  box-shadow:var(--shadow);pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===================== EMPTY STATE ===================== */
+.empty-state{
+  text-align:center;padding:40px 20px;color:var(--text2);
+}
+.empty-state .empty-emoji{font-size:48px;margin-bottom:12px}
+.empty-state h3{font-size:16px;font-weight:600;margin-bottom:6px}
+.empty-state p{font-size:13px;line-height:1.5}
+
+/* ===================== CUSTOM SVG MOOD ICONS ===================== */
+.mood-svg-icon{
+  display:block;width:40px;height:40px;
+  margin:0 auto;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,0.12));
+  transition:transform .2s;
+}
+.emoji-btn:hover .mood-svg-icon{ transform:scale(1.12); }
+.emoji-btn.selected .mood-svg-icon{ transform:scale(1.1); }
+.entry-emoji .mood-svg-icon{ width:32px;height:32px; }
+.dist-emoji .mood-svg-icon{ width:28px;height:28px; }
+
+/* Larger icons on desktop */
+@media(min-width:900px){
+  .mood-svg-icon{ width:44px;height:44px; }
+}
+
+/* ===================== STRESS INDICATOR ===================== */
+.stress-meter{display:flex;gap:4px;margin-top:6px}
+.stress-dot{
+  flex:1;height:6px;border-radius:10px;
+  background:var(--bg2);transition:background .3s;
+}
+
+/* ===================== CALENDAR ===================== */
+.cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal-nav{
+  display:flex;align-items:center;gap:10px;
+}
+.cal-btn{
+  width:30px;height:30px;border-radius:8px;
+  background:var(--bg2);display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:var(--text2);cursor:pointer;transition:all .2s;
+}
+.cal-btn:hover{background:var(--accent2);color:#fff}
+.cal-month{font-size:14px;font-weight:600}
+
+/* ===================== LANG DROPDOWN ===================== */
+.lang-select option{background:var(--bg);color:var(--text)}
+
+/* ===================== RESPONSIVE ===================== */
+@media(min-width:600px){
+  .emoji-grid{grid-template-columns:repeat(4,1fr)}
+  .insights-grid{grid-template-columns:1fr 1fr}
+  .score-row{flex-wrap:nowrap}
+}
+
+/* ===================== DESKTOP LAYOUT ===================== */
+@media(min-width:900px){
+  :root{ --sidebar-w: 240px; }
+
+  /* Topbar spans full width but content aligns with sidebar+main */
+  .topbar{
+    padding:0 32px;
+  }
+
+  /* Sidebar nav replaces bottom nav */
+  .bottom-nav{
+    position:fixed;
+    top:var(--nav-h);
+    left:0;
+    bottom:0;
+    width:var(--sidebar-w);
+    height:auto;
+    flex-direction:column;
+    justify-content:flex-start;
+    align-items:stretch;
+    padding:28px 16px;
+    border-top:none;
+    border-right:1px solid var(--border);
+    box-shadow:none;
+    gap:4px;
+  }
+
+  .nav-item{
+    flex-direction:row;
+    justify-content:flex-start;
+    gap:12px;
+    padding:12px 16px;
+    border-radius:var(--radius2);
+    font-size:13px;
+    text-transform:none;
+    letter-spacing:0;
+  }
+  .nav-item i{ font-size:16px; }
+  .nav-item.active{ background:rgba(155,142,223,.12); }
+  .nav-item.active i{ transform:none; }
+
+  .nav-add{
+    width:auto;
+    height:48px;
+    border-radius:var(--radius2);
+    margin:12px 0;
+    font-size:14px;
+    font-weight:600;
+    gap:10px;
+    flex-direction:row;
+    justify-content:center;
+  }
+  .nav-add::before{ content:'Log Mood'; font-size:14px; font-weight:600; }
+
+  /* Main content shifts right of sidebar */
+  .main-content{
+    margin-left:var(--sidebar-w);
+    padding-bottom:40px;
+    max-width:none;
+  }
+
+  /* Constrain content width nicely */
+  .main-content > .page > *{
+    max-width:860px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .main-content > .page > .hero-header,
+  .main-content > .page > .checkin-hero,
+  .main-content > .page > .search-bar-wrap,
+  .main-content > .page > .filter-row{
+    max-width:none;
+  }
+
+  /* Wider inner layout */
+  .hero-header{ padding:36px 40px 44px; }
+  .section{ padding:24px 40px; }
+  .form-card{ margin:0 40px 16px; }
+  .wellness-card{ margin:20px 40px 16px; }
+  .checkin-hero{ padding:36px 40px; }
+
+  .insights-grid{ grid-template-columns:1fr 1fr; }
+
+  /* Analytics padding */
+  #page-analytics > div[style*="padding:20px"]{
+    padding:24px 40px !important;
+  }
+
+  /* History */
+  .search-bar-wrap{ padding:24px 40px 0; }
+  .filter-row{ padding:12px 40px; }
+  #historyList{ padding:0 40px 40px !important; }
+
+  /* Checkin form submit */
+  #page-checkin > div > div[style*="padding:0 20px"]{
+    padding:0 40px 40px !important;
+  }
+}
+
+/* ===================== ANIMATIONS ===================== */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.loading{animation:pulse 1.2s ease infinite}
+
+/* ===================== PROGRESS RING ===================== */
+.ring-wrap{position:relative;width:80px;height:80px;flex-shrink:0}
+.ring-svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--bg2);stroke-width:6}
+.ring-fill{fill:none;stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring-label{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-size:16px;font-weight:700;line-height:1;
+}
+.ring-label small{font-size:9px;font-weight:400;color:var(--text2);margin-top:2px}
+
+/* ===================== WELLNESS SCORE CARD ===================== */
+.wellness-card{
+  background:linear-gradient(135deg,var(--accent2),var(--accent4));
+  border-radius:var(--radius);padding:20px;
+  margin:0 20px 16px;color:#fff;
+  box-shadow:0 8px 32px rgba(155,142,223,.35);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;
+}
+.wellness-left h3{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:4px}
+.wellness-left p{font-size:13px;opacity:.85;line-height:1.5}
+.wellness-badge{
+  padding:6px 14px;border-radius:20px;
+  background:rgba(255,255,255,.2);font-size:12px;
+  font-weight:600;margin-top:10px;display:inline-block;
+}
+
+/* ===================== DATE INPUT ===================== */
+.filter-date{
+  padding:7px 12px;border-radius:20px;
+  border:1.5px solid var(--border);background:var(--surface);
+  color:var(--text);font-size:12px;font-family:inherit;cursor:pointer;
+}
+.filter-date::-webkit-calendar-picker-indicator{
+  filter:invert(0.5);cursor:pointer;
+}
+
+/* ===================== EDIT MODE ===================== */
+.edit-note{
+  display:none;width:100%;padding:8px 10px;
+  background:var(--bg2);border-radius:10px;
+  border:1.5px solid var(--accent2);
+  font-size:13px;color:var(--text);margin-top:8px;
+  resize:vertical;min-height:60px;
+}
+.entry-card.editing .edit-note{display:block}
+.entry-card.editing .entry-note{display:none}
+.save-edit-btn{
+  display:none;padding:6px 14px;border-radius:10px;
+  background:var(--accent2);color:#fff;font-size:12px;
+  font-weight:600;margin-top:8px;
+}
+.entry-card.editing .save-edit-btn{display:inline-flex}
+</style>
+</head>
+<body>
+<div class="app-wrapper">
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+    <div class="logo-text">Aura <span>Mind</span></div>
+  </div>
+  <div class="topbar-right">
+    <select class="lang-select" id="langSelect" onchange="setLang(this.value)">
+      <option value="en">🌐 EN</option>
+      <option value="bn">🇧🇩 BN</option>
+      <option value="hi">🇮🇳 HI</option>
+    </select>
+    <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">
+      <i class="fa-solid fa-moon" id="themeIcon"></i>
+    </button>
+  </div>
+</header>
+
+<!-- PAGES -->
+<main class="main-content">
+
+  <!-- ===== DASHBOARD PAGE ===== -->
+  <div class="page active" id="page-home">
+    <div class="hero-header">
+      <p class="greeting" id="txt-greeting">Good morning ✨</p>
+      <h1 class="hero-title" id="txt-hero-title">How are you feeling <span>today?</span></h1>
+      <div class="score-row" id="scoreRow">
+        <div class="score-card">
+          <div class="score-label" data-t="wellnessScore">Wellness Score</div>
+          <div class="score-value" id="wellnessNum">—</div>
+          <div class="score-sub" id="wellnessSub">No data yet</div>
+          <div class="score-bar"><div class="score-fill" id="wellnessFill" style="width:0%"></div></div>
+        </div>
+        <div class="score-card">
+          <div class="score-label" data-t="totalEntries">Total Entries</div>
+          <div class="score-value" id="totalNum">0</div>
+          <div class="score-sub" data-t="moodLogs">Mood logs</div>
+          <div class="score-bar"><div class="score-fill" id="totalFill" style="width:0%;background:linear-gradient(90deg,#7ecfc4,#c4e8f5)"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wellness card -->
+    <div class="wellness-card" id="wellnessCard" style="margin-top:20px">
+      <div class="wellness-left">
+        <h3 data-t="yourWellness">Your Wellness</h3>
+        <p id="wellnessMsgTxt" data-t="startTracking">Start tracking to unlock your emotional insights.</p>
+        <div class="wellness-badge" id="wellnessBadge">✨ Begin Journey</div>
+      </div>
+      <div class="ring-wrap">
+        <svg class="ring-svg" width="80" height="80" viewBox="0 0 80 80">
+          <circle class="ring-bg" cx="40" cy="40" r="32"/>
+          <circle class="ring-fill" id="ringFill" cx="40" cy="40" r="32"
+            stroke="rgba(255,255,255,0.9)"
+            stroke-dasharray="201"
+            stroke-dashoffset="201"/>
+        </svg>
+        <div class="ring-label"><span id="ringPct">0%</span><small data-t="score">score</small></div>
+      </div>
+    </div>
+
+    <!-- AI Insights -->
+    <div class="section">
+      <div class="section-title"><i class="fa-solid fa-sparkles"></i><span data-t="aiInsights">AI Insights</span></div>
+      <div class="insights-grid" id="insightCards">
+        <div class="insight-card">
+          <div class="insight-icon"><i class="fa-solid fa-circle-info"></i></div>
+          <div class="insight-text">
+            <h4 data-t="noInsightsYet">No insights yet</h4>
+            <p data-t="addMoodFirst">Add your first mood entry to unlock personalized insights.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Entries -->
+    <div class="section">
+      <div class="section-title"><i class="fa-solid fa-clock-rotate-left"></i><span data-t="recentEntries">Recent Entries</span></div>
+      <div id="recentList">
+        <div class="empty-state">
+          <div class="empty-emoji">🌱</div>
+          <h3 data-t="nothingHere">Nothing here yet</h3>
+          <p data-t="addFirstEntry">Tap the + button to log your first mood.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHECK-IN PAGE ===== -->
+  <div class="page" id="page-checkin">
+    <div class="checkin-hero">
+      <h2 data-t="moodCheckIn">Mood Check-In</h2>
+      <p data-t="checkInSub">How are you feeling right now?</p>
+    </div>
+
+    <div style="padding:16px 0 0">
+      <!-- Mood Emoji -->
+      <div class="form-card">
+        <label class="form-label" data-t="selectMood">Select Your Mood</label>
+        <div class="emoji-grid" id="emojiGrid">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <!-- Energy Level -->
+      <div class="form-card">
+        <label class="form-label" data-t="energyLevel">Energy Level</label>
+        <div class="range-wrap">
+          <input type="range" id="energyRange" min="1" max="10" value="5" oninput="updateRangeLabel('energyRange','energyVal')"/>
+        </div>
+        <div class="range-labels">
+          <span data-t="drained">Drained</span>
+          <span style="font-weight:600" id="energyVal">5/10</span>
+          <span data-t="energized">Energized</span>
+        </div>
+      </div>
+
+      <!-- Stress Level -->
+      <div class="form-card">
+        <label class="form-label" data-t="stressLevel">Stress Level</label>
+        <div class="range-wrap">
+          <input type="range" id="stressRange" min="1" max="10" value="3" oninput="updateRangeLabel('stressRange','stressVal');updateStressMeter()"/>
+        </div>
+        <div class="range-labels">
+          <span data-t="relaxed">Relaxed</span>
+          <span style="font-weight:600" id="stressVal">3/10</span>
+          <span data-t="stressed">Stressed</span>
+        </div>
+        <div class="stress-meter" id="stressMeter"></div>
+      </div>
+
+      <!-- Emotion Tags -->
+      <div class="form-card">
+        <label class="form-label" data-t="emotionTags">Emotion Tags</label>
+        <div class="tags-wrap" id="tagGrid"></div>
+      </div>
+
+      <!-- Reflection -->
+      <div class="form-card">
+        <label class="form-label" data-t="reflection">Personal Reflection</label>
+        <textarea class="form-textarea" id="noteInput" placeholder="Write about your day, thoughts, feelings..."></textarea>
+      </div>
+
+      <!-- Submit -->
+      <div style="padding:0 20px 20px">
+        <button class="submit-btn" id="submitBtn" onclick="submitEntry()">
+          <i class="fa-solid fa-plus"></i> <span data-t="logMood">Log My Mood</span>
+        </button>
+        <button class="btn-secondary" id="cancelEditBtn" onclick="cancelEdit()" style="display:none">
+          <i class="fa-solid fa-xmark"></i> <span data-t="cancelEdit">Cancel Edit</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ANALYTICS PAGE ===== -->
+  <div class="page" id="page-analytics">
+    <div class="hero-header">
+      <p class="greeting">📊 <span data-t="insights">Insights</span></p>
+      <h1 class="hero-title" style="font-size:22px" data-t="emotionalTrends">Your Emotional <span>Trends</span></h1>
+    </div>
+
+    <div style="padding:20px">
+      <!-- Stats -->
+      <div class="stats-row" id="statsRow">
+        <div class="stat-box">
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-lbl" data-t="entries">Entries</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statAvgMood">—</div>
+          <div class="stat-lbl" data-t="avgMood">Avg Mood</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statStreak">0</div>
+          <div class="stat-lbl" data-t="dayStreak">Day Streak</div>
+        </div>
+      </div>
+
+      <!-- Weekly Chart -->
+      <div class="chart-card">
+        <div class="chart-title" data-t="weeklyMood">Weekly Mood Trend</div>
+        <div class="chart-wrap"><canvas id="weeklyChart"></canvas></div>
+      </div>
+
+      <!-- Monthly Chart -->
+      <div class="chart-card">
+        <div class="chart-title" data-t="monthlyStress">Monthly Stress & Energy</div>
+        <div class="chart-wrap"><canvas id="monthlyChart"></canvas></div>
+      </div>
+
+      <!-- Distribution -->
+      <div class="chart-card">
+        <div class="chart-title" data-t="moodDist">Mood Distribution</div>
+        <div class="chart-wrap" style="height:200px"><canvas id="pieChart"></canvas></div>
+        <div class="dist-grid" id="distGrid"></div>
+      </div>
+
+      <!-- Heatmap -->
+      <div class="chart-card">
+        <div class="chart-title" data-t="moodCalendar">Mood Calendar</div>
+        <div class="cal-header">
+          <button class="cal-btn" onclick="changeCalMonth(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+          <span class="cal-month" id="calMonthLabel"></span>
+          <button class="cal-btn" onclick="changeCalMonth(1)"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="heatmap-grid" id="heatmapGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HISTORY PAGE ===== -->
+  <div class="page" id="page-history">
+    <div class="search-bar-wrap">
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search entries..." oninput="renderHistory()"/>
+      </div>
+    </div>
+    <div class="filter-row" id="filterRow">
+      <button class="filter-chip active" data-filter="all" onclick="setFilter(this,'all')" data-t="all">All</button>
+      <button class="filter-chip" data-filter="happy" onclick="setFilter(this,'happy')"><span data-t="happy">Happy</span></button>
+      <button class="filter-chip" data-filter="sad" onclick="setFilter(this,'sad')"><span data-t="sad">Sad</span></button>
+      <button class="filter-chip" data-filter="anxious" onclick="setFilter(this,'anxious')"><span data-t="anxious">Anxious</span></button>
+      <button class="filter-chip" data-filter="calm" onclick="setFilter(this,'calm')"><span data-t="calm">Calm</span></button>
+      <button class="filter-chip" data-filter="angry" onclick="setFilter(this,'angry')"><span data-t="angry">Angry</span></button>
+      <button class="filter-chip" data-filter="excited" onclick="setFilter(this,'excited')"><span data-t="excited">Excited</span></button>
+      <button class="filter-chip" data-filter="low-stress" onclick="setFilter(this,'low-stress')"><span data-t="lowStress">Low Stress</span></button>
+      <button class="filter-chip" data-filter="high-stress" onclick="setFilter(this,'high-stress')"><span data-t="highStress">High Stress</span></button>
+      <input type="date" class="filter-date" id="dateFilter" onchange="renderHistory()" title="Filter by date"/>
+    </div>
+    <div style="padding:0 20px 20px" id="historyList"></div>
+  </div>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="nav-item active" onclick="showPage('home',this)">
+    <i class="fa-solid fa-house"></i>
+    <span data-t="home">Home</span>
+  </div>
+  <div class="nav-item" onclick="showPage('analytics',this)">
+    <i class="fa-solid fa-chart-line"></i>
+    <span data-t="analytics">Analytics</span>
+  </div>
+  <div class="nav-add" onclick="showPage('checkin',document.querySelectorAll('.nav-item')[1]);resetCheckinForm()">
+    <i class="fa-solid fa-plus"></i>
+  </div>
+  <div class="nav-item" onclick="showPage('history',this)">
+    <i class="fa-solid fa-book-open"></i>
+    <span data-t="history">History</span>
+  </div>
+  <div class="nav-item" onclick="showPage('home',this);scrollTo(0,0)">
+    <i class="fa-solid fa-user"></i>
+    <span data-t="profile">Profile</span>
+  </div>
+</nav>
+
+</div><!-- /app-wrapper -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========================================================
+   AURA MIND — Full Application Logic
+   ======================================================== */
+
+// ---- DATA STORE ----
+let entries = JSON.parse(localStorage.getItem('auraMoodEntries') || '[]');
+let currentFilter = 'all';
+let editingId = null;
+let calYear, calMonth;
+let weeklyChartInst = null, monthlyChartInst = null, pieChartInst = null;
+
+// Custom SVG mood icons (no emoji)
+const MOOD_ICONS = {
+  happy:   `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#FFD93D" stroke="#F5B800" stroke-width="1.5"/><circle cx="14" cy="16" r="2.5" fill="#5C3D11"/><circle cx="26" cy="16" r="2.5" fill="#5C3D11"/><path d="M12 24c1.5 4 14.5 4 16 0" stroke="#5C3D11" stroke-width="2" stroke-linecap="round"/></svg>`,
+  excited: `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#FF6B6B" stroke="#E05050" stroke-width="1.5"/><path d="M13 14l2 3m12-3l-2 3" stroke="#fff" stroke-width="2" stroke-linecap="round"/><ellipse cx="20" cy="26" rx="7" ry="5" fill="#fff" opacity=".9"/></svg>`,
+  calm:    `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#7EC8E3" stroke="#5BB3D0" stroke-width="1.5"/><circle cx="14" cy="17" r="2" fill="#1a4a5e"/><circle cx="26" cy="17" r="2" fill="#1a4a5e"/><path d="M14 25c2 2 10 2 12 0" stroke="#1a4a5e" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  sad:     `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#B0C4DE" stroke="#8FA8C8" stroke-width="1.5"/><circle cx="14" cy="16" r="2.5" fill="#2a3a5e"/><circle cx="26" cy="16" r="2.5" fill="#2a3a5e"/><path d="M13 27c1.5-3.5 13.5-3.5 14 0" stroke="#2a3a5e" stroke-width="2" stroke-linecap="round"/><path d="M16 13l-1-3M24 13l1-3" stroke="#6b9fd4" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  angry:   `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#FF7043" stroke="#E55A2B" stroke-width="1.5"/><path d="M11 14l5 3M29 14l-5 3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="18" r="2" fill="#fff"/><circle cx="25" cy="18" r="2" fill="#fff"/><path d="M13 28c2-3 12-3 14 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`,
+  anxious: `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#CE93D8" stroke="#AB6FC7" stroke-width="1.5"/><circle cx="14" cy="16" r="2.5" fill="#4a1a6e"/><circle cx="26" cy="16" r="2.5" fill="#4a1a6e"/><path d="M14 26c1-2 2-3 3-2s2 3 3 2 2-2 3-2 2 1 4 2" stroke="#4a1a6e" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>`,
+  tired:   `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#A5D6A7" stroke="#7BBD7F" stroke-width="1.5"/><path d="M11 15h6M23 15h6" stroke="#2e5c30" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="16" r="1.2" fill="#2e5c30"/><circle cx="26" cy="16" r="1.2" fill="#2e5c30"/><path d="M14 26c2 1.5 10 1.5 12 0" stroke="#2e5c30" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  lonely:  `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#90CAF9" stroke="#64B5F6" stroke-width="1.5"/><circle cx="14" cy="17" r="2" fill="#1a3a6e"/><circle cx="26" cy="17" r="2" fill="#1a3a6e"/><path d="M14 26c2 1 10 1 12 0" stroke="#1a3a6e" stroke-width="1.8" stroke-linecap="round"/><circle cx="30" cy="11" r="3" fill="#fff" opacity=".6"/><circle cx="34" cy="16" r="2" fill="#fff" opacity=".4"/></svg>`,
+};
+
+const MOODS = [
+  {key:'happy',  emoji:'😊', label:'Happy',   score:9},
+  {key:'excited',emoji:'😍', label:'Excited',  score:10},
+  {key:'calm',   emoji:'😌', label:'Calm',     score:8},
+  {key:'sad',    emoji:'😔', label:'Sad',      score:3},
+  {key:'angry',  emoji:'😡', label:'Angry',    score:2},
+  {key:'anxious',emoji:'😰', label:'Anxious',  score:4},
+  {key:'tired',  emoji:'🥱', label:'Tired',    score:5},
+  {key:'lonely', emoji:'😞', label:'Lonely',   score:3},
+];
+
+// Map mood key → localized label
+function getMoodLabel(key){
+  const labels = {
+    en:{happy:'Happy',excited:'Excited',calm:'Calm',sad:'Sad',angry:'Angry',anxious:'Anxious',tired:'Tired',lonely:'Lonely'},
+    bn:{happy:'সুখী',excited:'উত্তেজিত',calm:'শান্ত',sad:'দুঃখী',angry:'রাগান্বিত',anxious:'উদ্বিগ্ন',tired:'ক্লান্ত',lonely:'একাকী'},
+    hi:{happy:'खुश',excited:'उत्साहित',calm:'शांत',sad:'दुखी',angry:'क्रोधित',anxious:'चिंतित',tired:'थका हुआ',lonely:'अकेला'}
+  };
+  return (labels[currentLang]||labels.en)[key]||key;
+}
+
+const TAGS = ['Peaceful','Work','Family','Health','Social','Creative','Grateful','Mindful','Overwhelmed','Motivated','Sad','Excited'];
+
+// ---- TRANSLATIONS ----
+const T = {
+  en: {
+    greeting:'Good {time} ✨',
+    heroTitle:'How are you feeling <span>today?</span>',
+    wellnessScore:'Wellness Score',totalEntries:'Total Entries',moodLogs:'Mood logs',
+    yourWellness:'Your Wellness',startTracking:'Start tracking to unlock your emotional insights.',
+    score:'score',aiInsights:'AI Insights',noInsightsYet:'No insights yet',
+    addMoodFirst:'Add your first mood entry to unlock personalized insights.',
+    recentEntries:'Recent Entries',nothingHere:'Nothing here yet',addFirstEntry:'Tap the + button to log your first mood.',
+    moodCheckIn:'Mood Check-In',checkInSub:'How are you feeling right now?',
+    selectMood:'Select Your Mood',energyLevel:'Energy Level',stressLevel:'Stress Level',
+    drained:'Drained',energized:'Energized',relaxed:'Relaxed',stressed:'Stressed',
+    emotionTags:'Emotion Tags',reflection:'Personal Reflection',
+    logMood:'Log My Mood',cancelEdit:'Cancel Edit', updateEntry:'Update Entry',
+    insights:'Insights',emotionalTrends:'Your Emotional <span>Trends</span>',
+    entries:'Entries',avgMood:'Avg Mood',dayStreak:'Day Streak',
+    weeklyMood:'Weekly Mood Trend',monthlyStress:'Monthly Stress & Energy',
+    moodDist:'Mood Distribution',moodCalendar:'Mood Calendar',
+    all:'All',happy:'Happy',sad:'Sad',anxious:'Anxious',calm:'Calm',
+    angry:'Angry',excited:'Excited',lowStress:'Low Stress',highStress:'High Stress',
+    tired:'Tired',lonely:'Lonely',
+    home:'Home',analytics:'Analytics',history:'History',profile:'Profile',logMoodNav:'Log Mood',
+    wellnessBadgeGood:'Feeling Great',wellnessBadgeOk:'Stable',wellnessBadgeLow:'Keep Going',
+    beginJourney:'Begin Journey',
+    searchPlaceholder:'Search entries...',
+    noResults:'No results found',noResultsSub:'Try different search terms or filters.',
+    deleteConfirm:'Delete this entry?',
+    lowStressLabel:'Low stress',moderateLabel:'Moderate',highStressLabel:'High stress',
+    moodImprovingTitle:'Mood Improving',moodImprovingText:'Your recent mood scores are trending upward. Keep nurturing this positive momentum.',
+    moodDecliningTitle:'Mood Declining',moodDecliningText:'Your recent entries show lower mood scores. Consider taking some time for self-care.',
+    highStressTitle:'High Stress Detected',highStressText:'Average stress level is {val}/10. Consider mindfulness or relaxation techniques.',
+    lowStressTitle:'Low Stress — Great!',lowStressText:'Your average stress is just {val}/10. You\'re maintaining excellent emotional balance.',
+    highEnergyTitle:'High Energy',highEnergyText:'Your energy levels average {val}/10. You\'re vibrant and active!',
+    lowEnergyTitle:'Low Energy Noticed',lowEnergyText:'Energy averaging {val}/10. Prioritize rest, nutrition, and gentle movement.',
+    dominantMoodTitle:'Dominant Mood: {mood}',dominantMoodText:'You\'ve felt {mood} in {pct}% of your entries. This is your most common emotional state.',
+    weekendBoostTitle:'Weekends Boost Your Mood',weekendBoostText:'You feel {diff} points happier on weekends than weekdays.',
+    avgWellnessTitle:'Average Wellness',avgWellnessText:'Your overall wellness score is {val}/10. Keep logging daily for deeper insights.',
+    moodStrongText:'Your average mood is strong at <b>{val}/10</b>. Keep it up!',
+    moodOkText:'You\'re doing okay. Average mood: <b>{val}/10</b>. Small steps help.',
+    moodLowText:'Your average mood is <b>{val}/10</b>. Remember to be kind to yourself.',
+    entryUpdated:'Entry updated!',moodLogged:'Mood logged!',entryDeleted:'Entry deleted',
+    selectMoodWarn:'Please select a mood!',
+  },
+  bn: {
+    greeting:'{time} শুভেচ্ছা ✨',
+    heroTitle:'আজকে আপনি কেমন <span>অনুভব করছেন?</span>',
+    wellnessScore:'সুস্থতা স্কোর',totalEntries:'মোট এন্ট্রি',moodLogs:'মুড লগ',
+    yourWellness:'আপনার সুস্থতা',startTracking:'আপনার মানসিক অন্তর্দৃষ্টি পেতে ট্র্যাকিং শুরু করুন।',
+    score:'স্কোর',aiInsights:'AI অন্তর্দৃষ্টি',noInsightsYet:'এখনো কোনো অন্তর্দৃষ্টি নেই',
+    addMoodFirst:'ব্যক্তিগত অন্তর্দৃষ্টি পেতে প্রথম মুড যোগ করুন।',
+    recentEntries:'সাম্প্রতিক এন্ট্রি',nothingHere:'এখনো কিছু নেই',addFirstEntry:'প্রথম মুড লগ করতে + বোতাম চাপুন।',
+    moodCheckIn:'মুড চেক-ইন',checkInSub:'এই মুহূর্তে আপনি কেমন অনুভব করছেন?',
+    selectMood:'আপনার মুড নির্বাচন করুন',energyLevel:'শক্তির স্তর',stressLevel:'চাপের স্তর',
+    drained:'ক্লান্ত',energized:'উদ্যমী',relaxed:'শান্ত',stressed:'চাপা',
+    emotionTags:'আবেগ ট্যাগ',reflection:'ব্যক্তিগত প্রতিফলন',
+    logMood:'মুড লগ করুন',cancelEdit:'সম্পাদনা বাতিল', updateEntry:'এন্ট্রি আপডেট',
+    insights:'অন্তর্দৃষ্টি',emotionalTrends:'আপনার মানসিক <span>প্রবণতা</span>',
+    entries:'এন্ট্রি',avgMood:'গড় মুড',dayStreak:'দিনের ধারা',
+    weeklyMood:'সাপ্তাহিক মুড প্রবণতা',monthlyStress:'মাসিক চাপ ও শক্তি',
+    moodDist:'মুড বিতরণ',moodCalendar:'মুড ক্যালেন্ডার',
+    all:'সব',happy:'সুখী',sad:'দুঃখী',anxious:'উদ্বিগ্ন',calm:'শান্ত',
+    angry:'রাগান্বিত',excited:'উত্তেজিত',lowStress:'কম চাপ',highStress:'বেশি চাপ',
+    tired:'ক্লান্ত',lonely:'একাকী',
+    home:'হোম',analytics:'বিশ্লেষণ',history:'ইতিহাস',profile:'প্রোফাইল',logMoodNav:'লগ মুড',
+    wellnessBadgeGood:'দারুণ অনুভব',wellnessBadgeOk:'স্থিতিশীল',wellnessBadgeLow:'এগিয়ে চলুন',
+    beginJourney:'যাত্রা শুরু করুন',
+    searchPlaceholder:'এন্ট্রি খুঁজুন...',
+    noResults:'কোনো ফলাফল পাওয়া যায়নি',noResultsSub:'ভিন্ন শব্দ বা ফিল্টার ব্যবহার করুন।',
+    deleteConfirm:'এই এন্ট্রি মুছবেন?',
+    lowStressLabel:'কম চাপ',moderateLabel:'মাঝারি',highStressLabel:'বেশি চাপ',
+    moodImprovingTitle:'মুড উন্নত হচ্ছে',moodImprovingText:'আপনার সাম্প্রতিক মুড স্কোর ঊর্ধ্বমুখী। এই ইতিবাচক গতি বজায় রাখুন।',
+    moodDecliningTitle:'মুড কমছে',moodDecliningText:'সাম্প্রতিক এন্ট্রিতে মুড স্কোর কম। নিজের যত্ন নিন।',
+    highStressTitle:'বেশি চাপ শনাক্ত',highStressText:'গড় চাপ {val}/10। মাইন্ডফুলনেস বা শিথিলকরণ কৌশল বিবেচনা করুন।',
+    lowStressTitle:'কম চাপ — চমৎকার!',lowStressText:'আপনার গড় চাপ মাত্র {val}/10। অসাধারণ আবেগীয় ভারসাম্য।',
+    highEnergyTitle:'উচ্চ শক্তি',highEnergyText:'আপনার শক্তির গড় {val}/10। আপনি প্রাণবন্ত!',
+    lowEnergyTitle:'কম শক্তি লক্ষ্য করা গেছে',lowEnergyText:'শক্তির গড় {val}/10। বিশ্রাম ও পুষ্টিকে অগ্রাধিকার দিন।',
+    dominantMoodTitle:'প্রধান মুড: {mood}',dominantMoodText:'আপনার {pct}% এন্ট্রিতে {mood} অনুভব করেছেন।',
+    weekendBoostTitle:'সাপ্তাহিক ছুটিতে মুড ভালো',weekendBoostText:'সপ্তাহান্তে আপনি {diff} পয়েন্ট বেশি সুখী।',
+    avgWellnessTitle:'গড় সুস্থতা',avgWellnessText:'আপনার সামগ্রিক স্কোর {val}/10। প্রতিদিন লগ করুন।',
+    moodStrongText:'আপনার গড় মুড শক্তিশালী <b>{val}/10</b>। চালিয়ে যান!',
+    moodOkText:'আপনি ঠিকঠাক আছেন। গড় মুড: <b>{val}/10</b>। ছোট পদক্ষেপ সাহায্য করে।',
+    moodLowText:'আপনার গড় মুড <b>{val}/10</b>। নিজের প্রতি সদয় থাকুন।',
+    entryUpdated:'এন্ট্রি আপডেট হয়েছে!',moodLogged:'মুড লগ হয়েছে!',entryDeleted:'এন্ট্রি মুছে গেছে',
+    selectMoodWarn:'অনুগ্রহ করে একটি মুড নির্বাচন করুন!',
+  },
+  hi: {
+    greeting:'{time} शुभकामनाएं ✨',
+    heroTitle:'आज आप कैसा <span>महसूस कर रहे हैं?</span>',
+    wellnessScore:'वेलनेस स्कोर',totalEntries:'कुल एंट्री',moodLogs:'मूड लॉग',
+    yourWellness:'आपकी वेलनेस',startTracking:'अपनी भावनात्मक अंतर्दृष्टि जानने के लिए ट्रैकिंग शुरू करें।',
+    score:'स्कोर',aiInsights:'AI अंतर्दृष्टि',noInsightsYet:'अभी कोई अंतर्दृष्टि नहीं',
+    addMoodFirst:'व्यक्तिगत अंतर्दृष्टि के लिए पहली मूड एंट्री जोड़ें।',
+    recentEntries:'हाल की एंट्री',nothingHere:'अभी कुछ नहीं',addFirstEntry:'पहली मूड लॉग करने के लिए + बटन दबाएं।',
+    moodCheckIn:'मूड चेक-इन',checkInSub:'अभी आप कैसा महसूस कर रहे हैं?',
+    selectMood:'अपना मूड चुनें',energyLevel:'ऊर्जा स्तर',stressLevel:'तनाव स्तर',
+    drained:'थका हुआ',energized:'ऊर्जावान',relaxed:'शांत',stressed:'तनावग्रस्त',
+    emotionTags:'भावना टैग',reflection:'व्यक्तिगत विचार',
+    logMood:'मूड लॉग करें',cancelEdit:'संपादन रद्द करें', updateEntry:'एंट्री अपडेट करें',
+    insights:'अंतर्दृष्टि',emotionalTrends:'आपके भावनात्मक <span>रुझान</span>',
+    entries:'एंट्री',avgMood:'औसत मूड',dayStreak:'दिन की धारा',
+    weeklyMood:'साप्ताहिक मूड रुझान',monthlyStress:'मासिक तनाव और ऊर्जा',
+    moodDist:'मूड वितरण',moodCalendar:'मूड कैलेंडर',
+    all:'सभी',happy:'खुश',sad:'दुखी',anxious:'चिंतित',calm:'शांत',
+    angry:'क्रोधित',excited:'उत्साहित',lowStress:'कम तनाव',highStress:'उच्च तनाव',
+    tired:'थका हुआ',lonely:'अकेला',
+    home:'होम',analytics:'विश्लेषण',history:'इतिहास',profile:'प्रोफाइल',logMoodNav:'मूड लॉग',
+    wellnessBadgeGood:'बेहतरीन महसूस',wellnessBadgeOk:'स्थिर',wellnessBadgeLow:'आगे बढ़ें',
+    beginJourney:'यात्रा शुरू करें',
+    searchPlaceholder:'एंट्री खोजें...',
+    noResults:'कोई परिणाम नहीं मिला',noResultsSub:'अलग शब्द या फ़िल्टर आज़माएं।',
+    deleteConfirm:'यह एंट्री हटाएं?',
+    lowStressLabel:'कम तनाव',moderateLabel:'मध्यम',highStressLabel:'अधिक तनाव',
+    moodImprovingTitle:'मूड सुधर रहा है',moodImprovingText:'आपके हालिया मूड स्कोर ऊपर जा रहे हैं। इस सकारात्मक गति को बनाए रखें।',
+    moodDecliningTitle:'मूड घट रहा है',moodDecliningText:'हालिया एंट्री में मूड स्कोर कम हैं। खुद की देखभाल करें।',
+    highStressTitle:'उच्च तनाव पाया गया',highStressText:'औसत तनाव {val}/10 है। माइंडफुलनेस या विश्राम तकनीक अपनाएं।',
+    lowStressTitle:'कम तनाव — बढ़िया!',lowStressText:'आपका औसत तनाव सिर्फ {val}/10 है। शानदार भावनात्मक संतुलन।',
+    highEnergyTitle:'उच्च ऊर्जा',highEnergyText:'आपकी ऊर्जा का औसत {val}/10 है। आप जीवंत हैं!',
+    lowEnergyTitle:'कम ऊर्जा देखी गई',lowEnergyText:'ऊर्जा औसत {val}/10। आराम और पोषण को प्राथमिकता दें।',
+    dominantMoodTitle:'प्रमुख मूड: {mood}',dominantMoodText:'आपने {pct}% एंट्री में {mood} महसूस किया।',
+    weekendBoostTitle:'वीकेंड पर मूड बेहतर',weekendBoostText:'आप सप्ताहांत पर {diff} अंक अधिक खुश होते हैं।',
+    avgWellnessTitle:'औसत वेलनेस',avgWellnessText:'आपका समग्र स्कोर {val}/10 है। रोज़ लॉग करते रहें।',
+    moodStrongText:'आपका औसत मूड मजबूत है <b>{val}/10</b>। जारी रखें!',
+    moodOkText:'आप ठीक हैं। औसत मूड: <b>{val}/10</b>। छोटे कदम मदद करते हैं।',
+    moodLowText:'आपका औसत मूड <b>{val}/10</b> है। खुद के प्रति दयालु रहें।',
+    entryUpdated:'एंट्री अपडेट हुई!',moodLogged:'मूड लॉग हुआ!',entryDeleted:'एंट्री हटाई गई',
+    selectMoodWarn:'कृपया एक मूड चुनें!',
+  }
+};
+
+let currentLang = localStorage.getItem('auraLang') || 'en';
+document.getElementById('langSelect').value = currentLang;
+
+function t(key){return (T[currentLang]||T.en)[key] || (T.en)[key] || key}
+
+function setLang(lang){
+  currentLang = lang;
+  localStorage.setItem('auraLang',lang);
+  applyTranslations();
+  initCheckinForm();
+  updateDashboard();
+  renderHistory();
+  // Re-translate filter chips
+  document.querySelectorAll('.filter-chip[data-filter]').forEach(chip=>{
+    const f = chip.getAttribute('data-filter');
+    const span = chip.querySelector('span[data-t]');
+    if(span){ const key=span.getAttribute('data-t'); span.textContent=t(key); }
+    else if(chip.hasAttribute('data-t')){ chip.textContent=t(chip.getAttribute('data-t')); }
+  });
+  // Search placeholder
+  const si = document.getElementById('searchInput');
+  if(si) si.placeholder = t('searchPlaceholder');
+  // Nav add label on desktop
+  const navAdd = document.querySelector('.nav-add');
+  // Update nav labels
+  document.querySelectorAll('.nav-item span[data-t]').forEach(el=>{ el.textContent=t(el.getAttribute('data-t')); });
+}
+
+function applyTranslations(){
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const key = el.getAttribute('data-t');
+    const val = t(key);
+    if(val) el.innerHTML = val;
+  });
+  // Greeting
+  const hr = new Date().getHours();
+  const time = hr<12?'morning':hr<17?'afternoon':'evening';
+  const timeMap = {en:{morning:'morning',afternoon:'afternoon',evening:'evening'},
+    bn:{morning:'সকালের',afternoon:'বিকেলের',evening:'সন্ধ্যার'},
+    hi:{morning:'सुबह की',afternoon:'दोपहर की',evening:'शाम की'}};
+  const tTime = (timeMap[currentLang]||timeMap.en)[time];
+  document.getElementById('txt-greeting').textContent = t('greeting').replace('{time}',tTime);
+  document.getElementById('txt-hero-title').innerHTML = t('heroTitle');
+  // Placeholder
+  const noteEl = document.getElementById('noteInput');
+  if(noteEl) noteEl.placeholder = currentLang==='bn'?'আপনার দিন, চিন্তাভাবনা, অনুভূতি লিখুন...':currentLang==='hi'?'अपने दिन, विचार, भावनाएं लिखें...':'Write about your day, thoughts, feelings...';
+  const si = document.getElementById('searchInput');
+  if(si) si.placeholder = t('searchPlaceholder');
+}
+
+// ---- THEME ----
+function toggleTheme(){
+  const isDark = document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme', isDark?'light':'dark');
+  document.getElementById('themeIcon').className = isDark?'fa-solid fa-moon':'fa-solid fa-sun';
+  localStorage.setItem('auraTheme', isDark?'light':'dark');
+  // Redraw charts on theme change
+  setTimeout(()=>{ if(document.getElementById('page-analytics').classList.contains('active')) drawCharts(); },100);
+}
+(function initTheme(){
+  const t = localStorage.getItem('auraTheme')||'light';
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('themeIcon').className = t==='dark'?'fa-solid fa-sun':'fa-solid fa-moon';
+})();
+
+// ---- PAGE NAV ----
+function showPage(name, navEl){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(navEl && navEl.classList) navEl.classList.add('active');
+  window.scrollTo(0,0);
+  if(name==='analytics') drawCharts();
+  if(name==='home') updateDashboard();
+  if(name==='history') renderHistory();
+}
+
+// ---- INIT CHECK-IN FORM ----
+function initCheckinForm(){
+  // Mood grid with custom SVG icons
+  const grid = document.getElementById('emojiGrid');
+  grid.innerHTML = MOODS.map(m=>`
+    <button class="emoji-btn" data-mood="${m.key}" onclick="selectMood('${m.key}',this)">
+      <span class="mood-svg-icon">${MOOD_ICONS[m.key]||m.emoji}</span>
+      <span>${getMoodLabel(m.key)}</span>
+    </button>`).join('');
+
+  // Tag grid
+  const tagWrap = document.getElementById('tagGrid');
+  tagWrap.innerHTML = TAGS.map(tag=>`
+    <button class="tag-opt" onclick="toggleTag(this,'${tag}')">${tag}</button>`).join('');
+
+  // Stress meter
+  updateStressMeter();
+}
+
+function moodLabelBn(key){
+  const m={happy:'সুখী',excited:'উত্তেজিত',calm:'শান্ত',sad:'দুঃখী',angry:'রাগান্বিত',anxious:'উদ্বিগ্ন',tired:'ক্লান্ত',lonely:'একাকী'};
+  return m[key]||key;
+}
+function moodLabelHi(key){
+  const m={happy:'खुश',excited:'उत्साहित',calm:'शांत',sad:'दुखी',angry:'क्रोधित',anxious:'चिंतित',tired:'थका हुआ',lonely:'अकेला'};
+  return m[key]||key;
+}
+
+function selectMood(key, btn){
+  document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function toggleTag(btn, tag){
+  btn.classList.toggle('selected');
+}
+
+function updateRangeLabel(rangeId, labelId){
+  const v = document.getElementById(rangeId).value;
+  document.getElementById(labelId).textContent = v+'/10';
+}
+
+function updateStressMeter(){
+  const v = parseInt(document.getElementById('stressRange').value);
+  const meter = document.getElementById('stressMeter');
+  meter.innerHTML = Array.from({length:10},(_,i)=>
+    `<div class="stress-dot" style="background:${i<v?(v<=3?'var(--accent3)':v<=6?'var(--accent5)':'var(--danger)'):'var(--bg2)'}"></div>`
+  ).join('');
+}
+
+// ---- SUBMIT ----
+function submitEntry(){
+  const selectedMood = document.querySelector('.emoji-btn.selected');
+  if(!selectedMood){ showToast('⚠️ '+t('selectMoodWarn')); return; }
+
+  const moodKey = selectedMood.getAttribute('data-mood');
+  const moodObj = MOODS.find(m=>m.key===moodKey);
+  const energy = parseInt(document.getElementById('energyRange').value);
+  const stress = parseInt(document.getElementById('stressRange').value);
+  const note = document.getElementById('noteInput').value.trim();
+  const tags = [...document.querySelectorAll('.tag-opt.selected')].map(b=>b.textContent);
+
+  if(editingId){
+    // Update
+    const idx = entries.findIndex(e=>e.id===editingId);
+    if(idx>-1){
+      entries[idx] = {...entries[idx], moodKey, emoji:moodObj.emoji, moodLabel:moodObj.label,
+        moodScore:moodObj.score, energy, stress, note, tags};
+      showToast('✅ '+t('entryUpdated'));
+    }
+    editingId = null;
+    document.getElementById('submitBtn').innerHTML = '<i class="fa-solid fa-plus"></i> <span data-t="logMood">'+t('logMood')+'</span>';    document.getElementById('cancelEditBtn').style.display = 'none';
+  } else {
+    // Create
+    const entry = {
+      id: Date.now().toString(),
+      date: new Date().toISOString(),
+      moodKey, emoji:moodObj.emoji, moodLabel:moodObj.label,
+      moodScore:moodObj.score, energy, stress, note, tags
+    };
+    entries.unshift(entry);
+    showToast('🌟 '+t('moodLogged'));
+  }
+
+  saveEntries();
+  resetCheckinForm();
+  showPage('home', document.querySelectorAll('.nav-item')[0]);
+  updateDashboard();
+}
+
+function cancelEdit(){
+  editingId = null;
+  resetCheckinForm();
+  document.getElementById('cancelEditBtn').style.display = 'none';
+  document.getElementById('submitBtn').innerHTML = '<i class="fa-solid fa-plus"></i> <span>'+t('logMood')+'</span>';
+  showPage('home', document.querySelectorAll('.nav-item')[0]);
+}
+
+function resetCheckinForm(){
+  document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('selected'));
+  document.querySelectorAll('.tag-opt').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('energyRange').value = 5;
+  document.getElementById('stressRange').value = 3;
+  document.getElementById('noteInput').value = '';
+  document.getElementById('energyVal').textContent = '5/10';
+  document.getElementById('stressVal').textContent = '3/10';
+  updateStressMeter();
+  editingId = null;
+  document.getElementById('cancelEditBtn').style.display = 'none';
+  document.getElementById('submitBtn').innerHTML = '<i class="fa-solid fa-plus"></i> <span>'+t('logMood')+'</span>';
+}
+
+// ---- EDIT ----
+function editEntry(id){
+  const e = entries.find(en=>en.id===id);
+  if(!e) return;
+  editingId = id;
+  showPage('checkin', null);
+  // Wait for form to be visible
+  setTimeout(()=>{
+    initCheckinForm();
+    // Select mood
+    const btn = document.querySelector(`.emoji-btn[data-mood="${e.moodKey}"]`);
+    if(btn) btn.classList.add('selected');
+    // Energy, stress
+    document.getElementById('energyRange').value = e.energy||5;
+    document.getElementById('stressRange').value = e.stress||3;
+    document.getElementById('energyVal').textContent = (e.energy||5)+'/10';
+    document.getElementById('stressVal').textContent = (e.stress||3)+'/10';
+    updateStressMeter();
+    // Tags
+    if(e.tags) e.tags.forEach(tag=>{
+      document.querySelectorAll('.tag-opt').forEach(b=>{ if(b.textContent===tag) b.classList.add('selected'); });
+    });
+    // Note
+    document.getElementById('noteInput').value = e.note||'';
+    // Buttons
+    document.getElementById('submitBtn').innerHTML = '<i class="fa-solid fa-check"></i> <span>'+t('updateEntry')+'</span>';
+    document.getElementById('cancelEditBtn').style.display = 'block';
+  },100);
+}
+
+// ---- DELETE ----
+function deleteEntry(id){
+  if(!confirm(t('deleteConfirm'))) return;
+  entries = entries.filter(e=>e.id!==id);
+  saveEntries();
+  updateDashboard();
+  renderHistory();
+  if(document.getElementById('page-analytics').classList.contains('active')) drawCharts();
+  showToast('🗑️ '+t('entryDeleted'));
+}
+
+// ---- SAVE ----
+function saveEntries(){
+  localStorage.setItem('auraMoodEntries', JSON.stringify(entries));
+}
+
+// ---- TOAST ----
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// ---- DASHBOARD UPDATE ----
+function updateDashboard(){
+  const recent = entries.slice(0,5);
+  const recentList = document.getElementById('recentList');
+
+  if(entries.length===0){
+    recentList.innerHTML = `<div class="empty-state">
+      <div class="empty-emoji">🌱</div>
+      <h3>${t('nothingHere')}</h3>
+      <p>${t('addFirstEntry')}</p>
+    </div>`;
+  } else {
+    recentList.innerHTML = recent.map(e=>entryCardHTML(e)).join('');
+  }
+
+  // Stats
+  const total = entries.length;
+  const avgScore = total ? Math.round(entries.reduce((s,e)=>s+(e.moodScore||5),0)/total) : 0;
+  const pct = total ? Math.min(100, Math.round(avgScore*10)) : 0;
+
+  document.getElementById('wellnessNum').textContent = total ? avgScore+'/10' : '—';
+  document.getElementById('wellnessSub').textContent = total ? `${total} ${t('moodLogs')}` : t('moodLogs');
+  document.getElementById('wellnessFill').style.width = pct+'%';
+  document.getElementById('totalNum').textContent = total;
+  document.getElementById('totalFill').style.width = Math.min(100,total*5)+'%';
+
+  // Ring
+  const offset = 201 - (201 * pct / 100);
+  document.getElementById('ringFill').style.strokeDashoffset = offset;
+  document.getElementById('ringPct').textContent = pct+'%';
+
+  // Badge
+  const badge = document.getElementById('wellnessBadge');
+  const msgEl = document.getElementById('wellnessMsgTxt');
+  if(total===0){
+    badge.textContent = t('beginJourney');
+    msgEl.innerHTML = t('startTracking');
+  } else if(avgScore>=7){
+    badge.textContent = '🌟 '+t('wellnessBadgeGood');
+    msgEl.innerHTML = t('moodStrongText').replace('{val}',avgScore+'/10');
+  } else if(avgScore>=5){
+    badge.textContent = '🌿 '+t('wellnessBadgeOk');
+    msgEl.innerHTML = t('moodOkText').replace('{val}',avgScore+'/10');
+  } else {
+    badge.textContent = '💙 '+t('wellnessBadgeLow');
+    msgEl.innerHTML = t('moodLowText').replace('{val}',avgScore+'/10');
+  }
+
+  // AI Insights
+  generateInsights();
+}
+
+function entryCardHTML(e){
+  const stressLevel = e.stress<=3?'low':e.stress<=6?'med':'high';
+  const stressLabel = e.stress<=3?t('lowStressLabel'):e.stress<=6?t('moderateLabel'):t('highStressLabel');
+  const stressClass = `stress-${stressLevel}`;
+  const dateStr = new Date(e.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const tagsHTML = e.tags && e.tags.length ? e.tags.map(tag=>`<span class="tag">${tag}</span>`).join(''):'';
+  const noteHTML = e.note ? `<div class="entry-note">${e.note}</div>`:'';
+  const moodIcon = MOOD_ICONS[e.moodKey] ? `<span class="mood-svg-icon entry-emoji">${MOOD_ICONS[e.moodKey]}</span>` : `<span class="entry-emoji">${e.emoji}</span>`;
+  const displayLabel = getMoodLabel(e.moodKey)||e.moodLabel;
+  return `<div class="entry-card" id="entry-${e.id}">
+    <div class="entry-top">
+      <div class="entry-mood">
+        ${moodIcon}
+        <div class="entry-info">
+          <h4>${displayLabel}</h4>
+          <div class="entry-date">${dateStr}</div>
+        </div>
+      </div>
+      <div class="entry-actions">
+        <button class="action-btn edit-btn" onclick="editEntry('${e.id}')"><i class="fa-solid fa-pen"></i></button>
+        <button class="action-btn del-btn" onclick="deleteEntry('${e.id}')"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>
+    ${noteHTML}
+    <div class="entry-tags">
+      <span class="stress-badge ${stressClass}"><i class="fa-solid fa-circle-dot"></i> ${stressLabel} (${e.stress}/10)</span>
+      <span class="tag">⚡ ${e.energy}/10</span>
+      ${tagsHTML}
+    </div>
+  </div>`;
+}
+
+// ---- AI INSIGHTS ----
+function generateInsights(){
+  const container = document.getElementById('insightCards');
+  if(entries.length===0){
+    container.innerHTML = `<div class="insight-card">
+      <div class="insight-icon"><i class="fa-solid fa-circle-info"></i></div>
+      <div class="insight-text"><h4>${t('noInsightsYet')}</h4><p>${t('addMoodFirst')}</p></div>
+    </div>`;
+    return;
+  }
+
+  const insights = [];
+  const avg = entries.reduce((s,e)=>s+(e.moodScore||5),0)/entries.length;
+  const avgStress = entries.reduce((s,e)=>s+(e.stress||5),0)/entries.length;
+  const avgEnergy = entries.reduce((s,e)=>s+(e.energy||5),0)/entries.length;
+
+  // Mood trend
+  if(entries.length>=3){
+    const recent3 = entries.slice(0,3).reduce((s,e)=>s+(e.moodScore||5),0)/3;
+    const older = entries.slice(3,6);
+    if(older.length>0){
+      const old3 = older.reduce((s,e)=>s+(e.moodScore||5),0)/older.length;
+      if(recent3 > old3+1) insights.push({icon:'fa-solid fa-arrow-trend-up',color:'var(--accent3)',title:t('moodImprovingTitle'),text:t('moodImprovingText')});
+      else if(recent3 < old3-1) insights.push({icon:'fa-solid fa-arrow-trend-down',color:'var(--accent4)',title:t('moodDecliningTitle'),text:t('moodDecliningText')});
+    }
+  }
+
+  // Stress analysis
+  if(avgStress>=7) insights.push({icon:'fa-solid fa-brain',color:'var(--danger)',title:t('highStressTitle'),text:t('highStressText').replace('{val}',avgStress.toFixed(1))});
+  else if(avgStress<=3) insights.push({icon:'fa-solid fa-spa',color:'var(--accent3)',title:t('lowStressTitle'),text:t('lowStressText').replace('{val}',avgStress.toFixed(1))});
+
+  // Energy
+  if(avgEnergy>=7) insights.push({icon:'fa-solid fa-bolt',color:'var(--accent5)',title:t('highEnergyTitle'),text:t('highEnergyText').replace('{val}',avgEnergy.toFixed(1))});
+  else if(avgEnergy<=4) insights.push({icon:'fa-solid fa-battery-quarter',color:'var(--accent2)',title:t('lowEnergyTitle'),text:t('lowEnergyText').replace('{val}',avgEnergy.toFixed(1))});
+
+  // Dominant mood
+  const moodCounts = {};
+  entries.forEach(e=>{ moodCounts[e.moodKey] = (moodCounts[e.moodKey]||0)+1; });
+  const topMood = Object.entries(moodCounts).sort((a,b)=>b[1]-a[1])[0];
+  if(topMood){
+    const m = MOODS.find(m=>m.key===topMood[0]);
+    const pct = Math.round(topMood[1]/entries.length*100);
+    const mLabel = getMoodLabel(topMood[0]);
+    insights.push({icon:'fa-solid fa-face-smile',color:'var(--accent2)',
+      title:t('dominantMoodTitle').replace('{mood}',mLabel),
+      text:t('dominantMoodText').replace(/\{mood\}/g,mLabel).replace('{pct}',pct)});
+  }
+
+  // Weekend mood
+  const weekendEntries = entries.filter(e=>{const d=new Date(e.date).getDay();return d===0||d===6});
+  const weekdayEntries = entries.filter(e=>{const d=new Date(e.date).getDay();return d>0&&d<6});
+  if(weekendEntries.length>0 && weekdayEntries.length>0){
+    const wkndAvg = weekendEntries.reduce((s,e)=>s+e.moodScore,0)/weekendEntries.length;
+    const wkdyAvg = weekdayEntries.reduce((s,e)=>s+e.moodScore,0)/weekdayEntries.length;
+    if(wkndAvg > wkdyAvg+1) insights.push({icon:'fa-solid fa-sun',color:'var(--accent5)',title:t('weekendBoostTitle'),text:t('weekendBoostText').replace('{diff}',(wkndAvg-wkdyAvg).toFixed(1))});
+  }
+
+  if(insights.length===0) insights.push({icon:'fa-solid fa-chart-simple',color:'var(--accent2)',title:t('avgWellnessTitle'),text:t('avgWellnessText').replace('{val}',avg.toFixed(1))});
+
+  container.innerHTML = insights.slice(0,4).map((ins,i)=>`
+    <div class="insight-card" style="animation-delay:${i*0.1}s">
+      <div class="insight-icon" style="background:${ins.color}22;color:${ins.color}">
+        <i class="${ins.icon}"></i>
+      </div>
+      <div class="insight-text"><h4>${ins.title}</h4><p>${ins.text}</p></div>
+    </div>`).join('');
+}
+
+// ---- HISTORY / SEARCH / FILTER ----
+let activeFilter = 'all';
+
+function setFilter(btn, filter){
+  activeFilter = filter;
+  document.querySelectorAll('.filter-chip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderHistory();
+}
+
+function renderHistory(){
+  const query = (document.getElementById('searchInput')?.value||'').toLowerCase();
+  const dateVal = document.getElementById('dateFilter')?.value;
+  let filtered = [...entries];
+
+  // Text search
+  if(query) filtered = filtered.filter(e=>
+    e.moodLabel.toLowerCase().includes(query)||
+    (e.note||'').toLowerCase().includes(query)||
+    (e.tags||[]).some(tag=>tag.toLowerCase().includes(query))
+  );
+
+  // Mood filter
+  if(activeFilter && activeFilter!=='all'){
+    if(activeFilter==='low-stress') filtered = filtered.filter(e=>(e.stress||5)<=3);
+    else if(activeFilter==='high-stress') filtered = filtered.filter(e=>(e.stress||5)>=7);
+    else filtered = filtered.filter(e=>e.moodKey===activeFilter);
+  }
+
+  // Date filter
+  if(dateVal){
+    filtered = filtered.filter(e=>{
+      const eDate = new Date(e.date).toISOString().slice(0,10);
+      return eDate===dateVal;
+    });
+  }
+
+  const list = document.getElementById('historyList');
+  if(filtered.length===0){
+    list.innerHTML = `<div class="empty-state">
+      <div class="empty-emoji">🔍</div>
+      <h3>${t('noResults')}</h3>
+      <p>${t('noResultsSub')}</p>
+    </div>`;
+  } else {
+    list.innerHTML = filtered.map(e=>entryCardHTML(e)).join('');
+  }
+}
+
+// ---- ANALYTICS ----
+function drawCharts(){
+  drawWeeklyChart();
+  drawMonthlyChart();
+  drawPieChart();
+  drawHeatmap();
+  drawStats();
+}
+
+function getChartColors(){
+  const isDark = document.documentElement.getAttribute('data-theme')==='dark';
+  return {
+    grid: isDark?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.06)',
+    tick: isDark?'#a098b8':'#7a6e68',
+    bg: isDark?'#1f1c26':'#f7f4f0',
+  };
+}
+
+function drawWeeklyChart(){
+  const canvas = document.getElementById('weeklyChart');
+  const ctx = canvas.getContext('2d');
+  if(weeklyChartInst){ weeklyChartInst.destroy(); weeklyChartInst=null; }
+
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const today = new Date();
+  const labels = [], scoreData = [], energyData = [];
+
+  for(let i=6;i>=0;i--){
+    const d = new Date(today);
+    d.setDate(today.getDate()-i);
+    const dayStr = d.toISOString().slice(0,10);
+    labels.push(days[d.getDay()]);
+    const dayEntries = entries.filter(e=>new Date(e.date).toISOString().slice(0,10)===dayStr);
+    if(dayEntries.length){
+      scoreData.push(+(dayEntries.reduce((s,e)=>s+(e.moodScore||5),0)/dayEntries.length).toFixed(1));
+      energyData.push(+(dayEntries.reduce((s,e)=>s+(e.energy||5),0)/dayEntries.length).toFixed(1));
+    } else { scoreData.push(null); energyData.push(null); }
+  }
+
+  const c = getChartColors();
+  weeklyChartInst = new Chart(ctx,{
+    type:'line',
+    data:{
+      labels,
+      datasets:[
+        {label:'Mood Score',data:scoreData,borderColor:'#9b8edf',backgroundColor:'rgba(155,142,223,.12)',fill:true,tension:.4,spanGaps:true,pointBackgroundColor:'#9b8edf',pointRadius:5,pointHoverRadius:8},
+        {label:'Energy',data:energyData,borderColor:'#7ecfc4',backgroundColor:'rgba(126,207,196,.08)',fill:true,tension:.4,spanGaps:true,pointBackgroundColor:'#7ecfc4',pointRadius:5,pointHoverRadius:8}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:c.tick,font:{family:'DM Sans',size:12}}}},scales:{x:{grid:{color:c.grid},ticks:{color:c.tick,font:{family:'DM Sans'}}},y:{min:1,max:10,grid:{color:c.grid},ticks:{color:c.tick,font:{family:'DM Sans'},stepSize:2}}}}
+  });
+}
+
+function drawMonthlyChart(){
+  const canvas = document.getElementById('monthlyChart');
+  const ctx = canvas.getContext('2d');
+  if(monthlyChartInst){ monthlyChartInst.destroy(); monthlyChartInst=null; }
+
+  const now = new Date();
+  const labels = [];
+  const stressData = [];
+  const energyData = [];
+
+  for(let i=29;i>=0;i-=3){
+    const d = new Date(now);
+    d.setDate(now.getDate()-i);
+    const label = d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
+    labels.push(label);
+    const dayStr = d.toISOString().slice(0,10);
+    const dayEntries = entries.filter(e=>new Date(e.date).toISOString().slice(0,10)===dayStr);
+    if(dayEntries.length){
+      stressData.push(+(dayEntries.reduce((s,e)=>s+(e.stress||5),0)/dayEntries.length).toFixed(1));
+      energyData.push(+(dayEntries.reduce((s,e)=>s+(e.energy||5),0)/dayEntries.length).toFixed(1));
+    } else { stressData.push(null); energyData.push(null); }
+  }
+
+  const c = getChartColors();
+  monthlyChartInst = new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels,
+      datasets:[
+        {label:'Stress',data:stressData,backgroundColor:'rgba(232,159,173,.7)',borderRadius:8,borderSkipped:false},
+        {label:'Energy',data:energyData,backgroundColor:'rgba(126,207,196,.7)',borderRadius:8,borderSkipped:false}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:c.tick,font:{family:'DM Sans',size:12}}}},scales:{x:{grid:{color:c.grid},ticks:{color:c.tick,font:{family:'DM Sans',size:10}}},y:{min:0,max:10,grid:{color:c.grid},ticks:{color:c.tick,font:{family:'DM Sans'}}}}}
+  });
+}
+
+function drawPieChart(){
+  const canvas = document.getElementById('pieChart');
+  const ctx = canvas.getContext('2d');
+  if(pieChartInst){ pieChartInst.destroy(); pieChartInst=null; }
+
+  const counts = {};
+  MOODS.forEach(m=>{ counts[m.key]=0; });
+  entries.forEach(e=>{ if(counts[e.moodKey]!==undefined) counts[e.moodKey]++; });
+
+  const filtered = MOODS.filter(m=>counts[m.key]>0);
+  if(filtered.length===0){
+    document.getElementById('distGrid').innerHTML = '<p style="color:var(--text2);font-size:13px">No data yet</p>';
+    return;
+  }
+
+  const palette = ['#9b8edf','#7ecfc4','#e89fad','#f4c78a','#c4a882','#a8d8ea','#cce5cc','#f7c6c7'];
+  const total = entries.length;
+
+  pieChartInst = new Chart(ctx,{
+    type:'doughnut',
+    data:{
+      labels:filtered.map(m=>getMoodLabel(m.key)),
+      datasets:[{data:filtered.map(m=>counts[m.key]),backgroundColor:palette,borderWidth:0,hoverOffset:8}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{labels:{color:getChartColors().tick,font:{family:'DM Sans',size:11},padding:12}}}}
+  });
+
+  // Distribution grid
+  document.getElementById('distGrid').innerHTML = filtered.map((m,i)=>{
+    const pct = Math.round(counts[m.key]/total*100);
+    const iconHtml = MOOD_ICONS[m.key] ? `<span class="dist-emoji mood-svg-icon">${MOOD_ICONS[m.key]}</span>` : `<span class="dist-emoji">${m.emoji}</span>`;
+    return `<div class="dist-item">
+      ${iconHtml}
+      <div class="dist-info">
+        <div class="dist-label">${getMoodLabel(m.key)}</div>
+        <div class="dist-bar-wrap"><div class="dist-bar" style="width:${pct}%;background:${palette[i%palette.length]}"></div></div>
+      </div>
+      <span class="dist-count">${counts[m.key]}</span>
+    </div>`;
+  }).join('');
+}
+
+function drawStats(){
+  const total = entries.length;
+  document.getElementById('statTotal').textContent = total;
+
+  if(total===0){
+    document.getElementById('statAvgMood').textContent = '—';
+    document.getElementById('statStreak').textContent = '0';
+    return;
+  }
+
+  const avg = entries.reduce((s,e)=>s+(e.moodScore||5),0)/total;
+  const topMood = MOODS.sort((a,b)=>
+    entries.filter(e=>e.moodKey===b.key).length - entries.filter(e=>e.moodKey===a.key).length
+  )[0];
+  const avgMoodEl = document.getElementById('statAvgMood');
+  if(topMood && MOOD_ICONS[topMood.key]){
+    avgMoodEl.innerHTML = `<span style="display:inline-block;width:28px;height:28px">${MOOD_ICONS[topMood.key]}</span>`;
+  } else {
+    avgMoodEl.textContent = topMood?.emoji||'—';
+  }
+
+  // Streak
+  const today = new Date().toISOString().slice(0,10);
+  let streak = 0;
+  let checkDate = new Date();
+  while(true){
+    const ds = checkDate.toISOString().slice(0,10);
+    const hasEntry = entries.some(e=>new Date(e.date).toISOString().slice(0,10)===ds);
+    if(!hasEntry) break;
+    streak++;
+    checkDate.setDate(checkDate.getDate()-1);
+    if(streak>365) break;
+  }
+  document.getElementById('statStreak').textContent = streak;
+}
+
+// ---- HEATMAP ----
+let calDate = new Date();
+function changeCalMonth(dir){
+  calDate.setMonth(calDate.getMonth()+dir);
+  drawHeatmap();
+}
+
+function drawHeatmap(){
+  const year = calDate.getFullYear();
+  const month = calDate.getMonth();
+  const label = calDate.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  document.getElementById('calMonthLabel').textContent = label;
+
+  const firstDay = new Date(year,month,1).getDay();
+  const daysInMonth = new Date(year,month+1,0).getDate();
+
+  // Build map of date->avg mood
+  const moodMap = {};
+  entries.forEach(e=>{
+    const d = new Date(e.date);
+    if(d.getFullYear()===year && d.getMonth()===month){
+      const key = d.getDate();
+      if(!moodMap[key]) moodMap[key]=[];
+      moodMap[key].push(e.moodScore||5);
+    }
+  });
+
+  const moodColors = [
+    'rgba(155,142,223,0.0)', // 0 = empty
+    '#ffcdd2','#ff8a65','#ffd54f','#aed581','#4db6ac',
+    '#4dd0e1','#7986cb','#9575cd','#ba68c8','#f48fb1'
+  ];
+
+  let html = '';
+  // Day labels
+  ['S','M','T','W','T','F','S'].forEach(d=>{
+    html += `<div class="heat-cell" style="background:none;color:var(--text3);font-weight:600">${d}</div>`;
+  });
+  // Empty cells
+  for(let i=0;i<firstDay;i++) html += `<div class="heat-cell"></div>`;
+  // Days
+  for(let day=1;day<=daysInMonth;day++){
+    const scores = moodMap[day];
+    if(scores){
+      const avg = Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);
+      const clr = moodColors[avg]||moodColors[5];
+      html += `<div class="heat-cell has-data" style="background:${clr};color:${avg>6?'#fff':'var(--text)'}" title="${day}: mood ${avg}/10 (${scores.length} entries)">${day}</div>`;
+    } else {
+      html += `<div class="heat-cell" style="color:var(--text3)">${day}</div>`;
+    }
+  }
+  document.getElementById('heatmapGrid').innerHTML = html;
+}
+
+// ---- SAMPLE DATA ----
+function seedSampleData(){
+  if(entries.length>0) return; // Don't seed if already has data
+  const now = new Date();
+  const sample = [
+    {moodKey:'happy',days:0,note:'Had a great day! Felt very productive and motivated.',stress:2,energy:8,tags:['Motivated','Grateful']},
+    {moodKey:'calm',days:1,note:'Peaceful morning meditation session.',stress:2,energy:6,tags:['Peaceful','Mindful']},
+    {moodKey:'tired',days:2,note:'Long workday. Need to rest more.',stress:6,energy:3,tags:['Work']},
+    {moodKey:'excited',days:3,note:'Started a new creative project!',stress:3,energy:9,tags:['Creative','Excited']},
+    {moodKey:'anxious',days:4,note:'Worried about the upcoming deadline.',stress:8,energy:4,tags:['Work','Overwhelmed']},
+    {moodKey:'happy',days:5,note:'Weekend! Family time was wonderful.',stress:1,energy:8,tags:['Family','Grateful']},
+    {moodKey:'sad',days:6,note:'Felt a bit lonely today.',stress:4,energy:3,tags:['Lonely']},
+  ];
+
+  sample.forEach(s=>{
+    const d = new Date(now);
+    d.setDate(now.getDate()-s.days);
+    const m = MOODS.find(m=>m.key===s.moodKey);
+    entries.push({
+      id:(Date.now()-s.days*86400000).toString(),
+      date:d.toISOString(),
+      moodKey:s.moodKey,
+      emoji:m.emoji,
+      moodLabel:m.label,
+      moodScore:m.score,
+      energy:s.energy,
+      stress:s.stress,
+      note:s.note,
+      tags:s.tags
+    });
+  });
+  saveEntries();
+}
+
+// ---- INIT ----
+function init(){
+  seedSampleData();
+  initCheckinForm();
+  applyTranslations();
+  updateDashboard();
+  renderHistory();
+}
+
+init();
+</script>
+</body>
+</html>
